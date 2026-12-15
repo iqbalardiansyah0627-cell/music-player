@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemutar Musik</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="tab" aria-label="Halaman">
+    <button id="tabPemutar" aria-pressed="true">Pemutar</button>
+    <button id="tabPlaylist" aria-pressed="false">Playlist</button>
+  </nav>
+
+  <!-- Halaman Pemutar -->
+  <main class="app" id="viewPemutar">
+    <section class="player" aria-label="Pemutar">
+      <div class="disc" id="disc" aria-hidden="true"><div class="label"></div></div>
+      <p id="sumber" class="sumber">Semua lagu</p>
+      <h1 id="judul">Belum ada lagu</h1>
+      <p id="artis" class="artis">Pilih lagu dari daftar</p>
+
+      <div class="progress">
+        <span id="waktuSekarang">0:00</span>
+        <input type="range" id="seek" min="0" max="100" value="0" step="0.1" aria-label="Posisi lagu">
+        <span id="durasi">0:00</span>
+      </div>
+
+      <div class="kontrol">
+        <button id="btnAcak" class="ikon" aria-pressed="false" title="Putar acak">Acak</button>
+        <button id="btnPrev" class="ikon" title="Lagu sebelumnya">⏮</button>
+        <button id="btnPlay" class="play" title="Putar">▶</button>
+        <button id="btnNext" class="ikon" title="Lagu berikutnya">⏭</button>
+        <button id="btnUlang" class="ikon" aria-pressed="false" title="Ulangi lagu">Ulang</button>
+      </div>
+
+      <label class="volume">Volume
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8">
+      </label>
+    </section>
+
+    <section class="daftar" aria-label="Daftar lagu">
+      <h2>Daftar lagu</h2>
+      <div class="filter" role="group" aria-label="Tampilkan lagu">
+        <button id="filterSemua" aria-pressed="true">Semua</button>
+        <button id="filterFavorit" aria-pressed="false">Favorit</button>
+      </div>
+      <input type="search" id="cari" placeholder="Cari judul atau artis" aria-label="Cari lagu">
+      <ul id="playlist"></ul>
+      <p id="kosong" class="kosong" hidden>Lagu tidak ditemukan.</p>
+    </section>
+  </main>
+
+  <!-- Halaman Playlist -->
+  <section class="plview" id="viewPlaylist" aria-label="Playlist" hidden>
+    <h2>Playlist</h2>
+    <form class="buat" id="formPlaylist">
+      <input type="text" id="namaPlaylist" placeholder="Nama playlist baru" aria-label="Nama playlist baru" maxlength="40">
+      <button class="kecil utama" type="submit">Buat playlist</button>
+    </form>
+    <p id="pesanPlaylist" class="kosong" role="status"></p>
+    <p id="plKosong" class="kosong">Belum ada playlist. Buat playlist pertamamu.</p>
+    <div id="semuaPlaylist"></div>
+  </section>
+
+  <audio id="audio" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
